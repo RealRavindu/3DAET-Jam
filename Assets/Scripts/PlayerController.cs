@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] LayerMask LM_Walkable;
-    [SerializeField] Transform armPivot;
+    [SerializeField] ArmPivot armPivot;
     [SerializeField] float groundCollisionCheckDist;
     InputAction moveAction;
     InputAction jumpAction;
@@ -73,13 +73,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        UpdateFacingDirection();
-        CheckForGround();
-
+        if (!CheckForGround())
+        {
+            Debug.Log("No ground underneath");
+            state = PLAYER_STATE.JUMPING;
+        }
         Vector2 moveInput = Vector2.zero;
         if (moveAction != null)
         {
             moveInput = moveAction.ReadValue<Vector2>();
+            UpdateFacingDirection(moveInput);
         }
 
         //LOGIC WHILE GROUNDED
@@ -111,7 +114,7 @@ public class PlayerController : MonoBehaviour
         //Logic for jumping and falling
         else if(state == PLAYER_STATE.JUMPING)
         {
-            //moveInput *= MIDAIR_WALK_DAMP;//changes movement speed when midair
+            moveInput *= MIDAIR_WALK_DAMP;//changes movement speed when midair
             if (m_Rigidbody.linearVelocityY < 0.0f)
             {
                 ChangeState(PLAYER_STATE.FALLING);
@@ -120,10 +123,9 @@ public class PlayerController : MonoBehaviour
 
         else if(state == PLAYER_STATE.FALLING)
         {
-            //moveInput *= MIDAIR_WALK_DAMP; 
+            moveInput *= MIDAIR_WALK_DAMP; 
             if(CheckForGround())
             {
-                Debug.Log("Found ground");
                 SetJump(true);
                 ChangeState(PLAYER_STATE.IDLE);
             }
@@ -135,21 +137,22 @@ public class PlayerController : MonoBehaviour
         }
 
     }
-    private void UpdateFacingDirection()
+    private void UpdateFacingDirection(Vector2 moveInput)
     {
-        if(Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()).x > transform.position.x) //mouse is to the right of player
+        if(moveInput.x == 0) return;
+        if(moveInput.x > 0) //right move
         {
             transform.localScale = Vector3.one;
-            armPivot.localScale = Vector3.one;
+            armPivot.isFlipped = false;
         } else
         {
             transform.localScale = new Vector3(-1, 1, 1);
-            armPivot.localScale = new Vector3(-1, -1, 1);
+            armPivot.isFlipped = true;
         }
     }
     private bool CheckForGround()
     {
         Debug.DrawLine(transform.position, (transform.position + Vector3.down * groundCollisionCheckDist));
-        return Physics2D.BoxCast(transform.position, transform.localScale, 0, Vector2.down, groundCollisionCheckDist, LM_Walkable);
+        return Physics2D.BoxCast(transform.position, Vector2.one, 0, Vector2.down, groundCollisionCheckDist, LM_Walkable);
     }
 }
