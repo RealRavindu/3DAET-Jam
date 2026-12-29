@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] LayerMask LM_Walkable;
+    [SerializeField] Transform armPivot;
+    [SerializeField] float groundCollisionCheckDist;
     InputAction moveAction;
     InputAction jumpAction;
     InputAction mouseMoveAction;
@@ -70,6 +73,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        UpdateFacingDirection();
+        CheckForGround();
+
         Vector2 moveInput = Vector2.zero;
         if (moveAction != null)
         {
@@ -115,8 +121,10 @@ public class PlayerController : MonoBehaviour
         else if(state == PLAYER_STATE.FALLING)
         {
             //moveInput *= MIDAIR_WALK_DAMP; 
-            if(m_Rigidbody.linearVelocityY == 0.0f)
+            if(CheckForGround())
             {
+                Debug.Log("Found ground");
+                SetJump(true);
                 ChangeState(PLAYER_STATE.IDLE);
             }
         }
@@ -126,5 +134,22 @@ public class PlayerController : MonoBehaviour
             gameObject.transform.Translate(moveInput.x * Time.deltaTime * MOVE_SPEED, 0, 0);
         }
 
+    }
+    private void UpdateFacingDirection()
+    {
+        if(Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()).x > transform.position.x) //mouse is to the right of player
+        {
+            transform.localScale = Vector3.one;
+            armPivot.localScale = Vector3.one;
+        } else
+        {
+            transform.localScale = new Vector3(-1, 1, 1);
+            armPivot.localScale = new Vector3(-1, -1, 1);
+        }
+    }
+    private bool CheckForGround()
+    {
+        Debug.DrawLine(transform.position, (transform.position + Vector3.down * groundCollisionCheckDist));
+        return Physics2D.BoxCast(transform.position, transform.localScale, 0, Vector2.down, groundCollisionCheckDist, LM_Walkable);
     }
 }
