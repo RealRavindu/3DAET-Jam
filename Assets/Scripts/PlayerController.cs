@@ -53,6 +53,7 @@ public class PlayerController : MonoBehaviour
         jumpAction = InputSystem.actions.FindAction("Jump");
         //mouseMoveAction = InputSystem.actions.FindAction("MouseMove");
         m_Rigidbody.gravityScale = DEFAULT_GRAV;
+        transform.position = Settings.checkpointPos;
     }
 
     void ChangeState(PLAYER_STATE newState)
