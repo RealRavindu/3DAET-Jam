@@ -1,3 +1,5 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -42,6 +44,8 @@ public class PlayerController : MonoBehaviour
 
     public bool GetJump() { return canJump; }
 
+    [SerializeField] float timeBetweenStepSounds = 1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -54,6 +58,7 @@ public class PlayerController : MonoBehaviour
         //mouseMoveAction = InputSystem.actions.FindAction("MouseMove");
         m_Rigidbody.gravityScale = DEFAULT_GRAV;
         transform.position = Settings.checkpointPos;
+        StartCoroutine(playWalkingSoundsRoutine());
     }
 
     void ChangeState(PLAYER_STATE newState)
@@ -156,5 +161,14 @@ public class PlayerController : MonoBehaviour
     {
         Debug.DrawLine(transform.position, (transform.position + Vector3.down * groundCollisionCheckDist));
         return Physics2D.BoxCast(transform.position, Vector2.one, 0, Vector2.down, groundCollisionCheckDist, LM_Walkable);
+    }
+    private IEnumerator playWalkingSoundsRoutine()
+    {
+        while(true)
+        {
+            if(state == PLAYER_STATE.WALKING) SoundManager.Instance.onFootstep.Invoke();
+
+            yield return new WaitForSeconds(timeBetweenStepSounds);
+        }
     }
 }

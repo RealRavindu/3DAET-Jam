@@ -14,6 +14,7 @@ public class Checkpoint : MonoBehaviour
         activated = true;
         Settings.checkpointPos = transform.position;
         VisualUpdate();
+        SoundManager.Instance.onCheckpointActivated.Invoke();
     }
     public void VisualUpdate()
     {
