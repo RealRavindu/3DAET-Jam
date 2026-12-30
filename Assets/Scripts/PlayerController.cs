@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        Cursor.visible = false;
         GameManager.Instance.player = this;
         state = PLAYER_STATE.IDLE;
         m_Rigidbody = GetComponent<Rigidbody2D>();
