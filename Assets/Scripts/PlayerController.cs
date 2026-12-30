@@ -45,6 +45,8 @@ public class PlayerController : MonoBehaviour
     public bool GetJump() { return canJump; }
 
     [SerializeField] float timeBetweenStepSounds = 1f;
+    [SerializeField] AudioClip footstepSound;
+    private AudioSource audioSource;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,6 +60,7 @@ public class PlayerController : MonoBehaviour
         //mouseMoveAction = InputSystem.actions.FindAction("MouseMove");
         m_Rigidbody.gravityScale = DEFAULT_GRAV;
         transform.position = Settings.checkpointPos;
+        audioSource = GetComponent<AudioSource>();
         StartCoroutine(playWalkingSoundsRoutine());
     }
 
@@ -166,7 +169,7 @@ public class PlayerController : MonoBehaviour
     {
         while(true)
         {
-            if(state == PLAYER_STATE.WALKING) SoundManager.Instance.onFootstep.Invoke();
+            if (state == PLAYER_STATE.WALKING) audioSource.PlayOneShot(footstepSound, audioSource.volume * Settings.SFX_VOLUME);
 
             yield return new WaitForSeconds(timeBetweenStepSounds);
         }

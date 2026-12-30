@@ -6,7 +6,7 @@ public class SoundManager : MonoBehaviour
     public static SoundManager Instance;
     public Action onCheckpointActivated, onFootstep;
     private AudioSource audioSource;
-    [SerializeField] private AudioClip CheckpointActivation, footstepSound;
+    public AudioClip CheckpointActivationSound, footstepSound;
     private void Start()
     {
         if(Instance != null && Instance != this)
@@ -29,10 +29,10 @@ public class SoundManager : MonoBehaviour
     }
     private void HandleCheckpointActivated()
     {
-        audioSource.PlayOneShot(CheckpointActivation, Settings.VOLUME);
+        audioSource.PlayOneShot(CheckpointActivationSound, Settings.SFX_VOLUME);
     }
     private void HandleFootstep()
     {
-        audioSource.PlayOneShot(footstepSound, Settings.VOLUME);
+        audioSource.PlayOneShot(footstepSound, Settings.SFX_VOLUME);
     }
 }
