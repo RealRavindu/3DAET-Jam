@@ -8,10 +8,18 @@ public class ArmPivot : MonoBehaviour
     public bool isFlipped;
     private void Update()
     {
-        Vector2 direction = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()) - playerTransform.position;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        angle = isFlipped ? angle + 180 : angle;
-        transform.rotation = Quaternion.Euler(0, 0, angle);
+        Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
+        Plane plane = new Plane(Vector3.forward, playerTransform.position);
 
+        if (plane.Raycast(ray, out float distance))
+        {
+            Vector3 mouseWorldPosition = ray.GetPoint(distance);
+            Vector2 direction = mouseWorldPosition - playerTransform.position;
+
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            angle = isFlipped ? angle + 180 : angle;
+
+            transform.rotation = Quaternion.Euler(0, 0, angle);
+        }
     }
 }
