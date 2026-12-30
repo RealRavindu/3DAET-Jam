@@ -917,7 +917,7 @@ GameObject:
   - component: {fileID: 184873828}
   - component: {fileID: 184873827}
   m_Layer: 0
-  m_Name: Spline (1)
+  m_Name: Spline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -958,20 +958,54 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -0.28894427
+        z: -0.44793972
       TangentOut:
         x: 0
         y: 0
-        z: 0.28894427
+        z: 0.44793972
       Rotation:
         value:
-          x: 0.6217694
-          y: -0.33675325
-          z: 0.33675355
-          w: -0.6217693
+          x: 0.5791296
+          y: -0.40572023
+          z: 0.40572062
+          w: -0.57912946
     - Position:
-        x: 2.42
-        y: 1.5787585
+        x: 4.21
+        y: 1.53
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -2.64
+      TangentOut:
+        x: 0
+        y: 0
+        z: 2.64
+      Rotation:
+        value:
+          x: 0.51535887
+          y: -0.48415422
+          z: 0.4841543
+          w: -0.51535875
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 4.21
+        y: 1.53
         z: 0
       TangentIn:
         x: 0
@@ -988,7 +1022,41 @@ MonoBehaviour:
           z: -0.48415443
           w: 0.51535857
     - Position:
-        x: 4.54
+        x: 5.08
+        y: -0.37589478
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -0.61191255
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.61191255
+      Rotation:
+        value:
+          x: -0.4515845
+          y: 0.54412514
+          z: -0.5441251
+          w: 0.45158297
+    m_MetaData:
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 5.08
         y: -0.37589478
         z: 0
       TangentIn:
@@ -1012,17 +1080,17 @@ MonoBehaviour:
       TangentIn:
         x: -0
         y: -0
-        z: -14.13149
+        z: -13.928988
       TangentOut:
         x: 0
         y: 0
-        z: 28.912897
+        z: 28.745573
       Rotation:
         value:
-          x: -0.49663737
-          y: 0.50334024
-          z: -0.5033402
-          w: 0.49663743
+          x: -0.49663013
+          y: 0.5033473
+          z: -0.50334734
+          w: 0.49663013
     - Position:
         x: 168.17194
         y: -3.5859606
@@ -1042,10 +1110,6 @@ MonoBehaviour:
           z: -0.50584346
           w: 0.49408746
     m_MetaData:
-    - Mode: 0
-      Tension: 0.5
-    - Mode: 2
-      Tension: 0.5
     - Mode: 2
       Tension: 0.5
     - Mode: 0
@@ -1073,78 +1137,6 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -17.882784, y: 3.5490153, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &215297048
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 215297050}
-  - component: {fileID: 215297049}
-  m_Layer: 0
-  m_Name: Spline
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &215297049
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 215297048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
-  m_Spline:
-    m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Splines:
-  - m_EditModeType: 1
-    m_Knots: []
-    m_MetaData: []
-    m_Closed: 0
-    m_IntData:
-      m_Data: []
-    m_FloatData:
-      m_Data: []
-    m_Float4Data:
-      m_Data: []
-    m_ObjectData:
-      m_Data: []
-  m_Knots:
-    m_KnotsLink: []
---- !u!4 &215297050
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 215297048}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -17.88, y: 3.68, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13833,7 +13825,7 @@ Transform:
   m_GameObject: {fileID: 2130751858}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.88, y: 3.68, z: 0}
+  m_LocalPosition: {x: 149.81656, y: -0.025723457, z: 7.10088e-10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13914,10 +13906,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6af7b86ca0df6949b57045d73ae95d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RollyPolly
-  jumpUpVel: 1
-  jumpRightVel: 1
   rotateSpeed: 1
-  moveSpeed: 1
+  jumpSpeed: 0.5
+  fallSpeed: 4
+  rollSpeed: 0.23
+  path: {fileID: 184873827}
 --- !u!1 &2133094176
 GameObject:
   m_ObjectHideFlags: 0
@@ -14020,9 +14013,8 @@ SceneRoots:
   - {fileID: 2088489854}
   - {fileID: 492902029}
   - {fileID: 2130751860}
-  - {fileID: 215297050}
+  - {fileID: 184873828}
   - {fileID: 1217846214}
   - {fileID: 2101781314}
   - {fileID: 1005210682}
   - {fileID: 1973922360}
-  - {fileID: 184873828}

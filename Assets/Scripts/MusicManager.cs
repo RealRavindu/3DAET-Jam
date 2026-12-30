@@ -5,7 +5,7 @@ public class MusicManager : MonoBehaviour
     [SerializeField] AudioClip mainMenuMusic, inGameMusic;
     private AudioSource audioSource;
     public static MusicManager Instance;
-    private void Start()
+    private void Awake()
     {
         if(Instance != null && Instance != this)
         {
