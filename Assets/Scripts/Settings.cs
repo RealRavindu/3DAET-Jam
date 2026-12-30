@@ -5,7 +5,7 @@ public static class Settings
 {
     public static float SFX_VOLUME = 1;
     public static float MUSIC_VOLUME = 1;
-    public static Vector3 checkpointPos = new Vector3(-24.1399994f, 3.71000004f, 0);
+    public static Vector3 checkpointPos = new Vector3(-17.3400002f, 3.91000009f, 0);
     public static Action onSFXVolumeChanged, onMusicVolumeChanged;
     public static void HandleSFXVolumeChange(float newVolume)
     {

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MusicManager : MonoBehaviour
 {
-    [SerializeField] AudioClip mainMenuMusic, inGameMusic;
+    [SerializeField] AudioClip Music;
     private AudioSource audioSource;
     public static MusicManager Instance;
     private void Awake()
@@ -15,6 +15,10 @@ public class MusicManager : MonoBehaviour
         Instance = this;
         audioSource = GetComponent<AudioSource>();
     }
+    private void Start()
+    {
+        audioSource.Play();
+    }
     private void OnEnable()
     {
         Settings.onMusicVolumeChanged += HandleMusicVolumeChange;
@@ -22,16 +26,6 @@ public class MusicManager : MonoBehaviour
     private void OnDisable()
     {
         Settings.onMusicVolumeChanged -= HandleMusicVolumeChange;
-    }
-    public void PlayMainMenuMusic()
-    {
-        audioSource.clip = mainMenuMusic;
-        audioSource.Play();
-    }
-    public void PlayInGameMusic()
-    {
-        audioSource.clip = inGameMusic;
-        audioSource.Play();
     }
     private void HandleMusicVolumeChange()
     {

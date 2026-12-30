@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MovableBlock : MonoBehaviour
@@ -5,22 +6,35 @@ public class MovableBlock : MonoBehaviour
     private Rigidbody2D rb;
     private AudioSource audioSource;
     private Vector3 lastPos;
-    private float volume;
+    [SerializeField] float volDelta;
+    private float targVol, currentVol;
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         audioSource = GetComponent<AudioSource>();
-        volume = audioSource.volume;
+        targVol = audioSource.volume;
+        StartCoroutine(startVolShutUp());
+    }
+    private IEnumerator startVolShutUp()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(1);
+            audioSource.Play();
+            break;
+        }
     }
     private void Update()
     {
         if(lastPos != transform.position)
         {
-            audioSource.volume = volume;
+            currentVol = targVol;
         } else
         {
-            audioSource.volume = 0;
+            currentVol -= volDelta;
         }
+        currentVol = Mathf.Clamp01(currentVol);
+        audioSource.volume = currentVol;
         lastPos = transform.position;
     }
 }

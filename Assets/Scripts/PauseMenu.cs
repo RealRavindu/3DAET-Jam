@@ -7,6 +7,7 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] CanvasGroup pauseCG;
     [SerializeField] Slider SFX_Slider, Music_Slider;
+    [SerializeField] bool inMainMenu;
     private bool isOpen = false;
     private void OnEnable()
     {
@@ -22,26 +23,32 @@ public class PauseMenu : MonoBehaviour
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            isOpen = !isOpen;
-            if (isOpen) EnablePauseMenu();
-            else DisablePauseMenu();
+            HandlePauseMenu();
         }
-        if (Keyboard.current.rKey.wasPressedThisFrame)
-        {
-            SceneManager.LoadScene("Joint Test");
-        }
+    }
+    public void HandlePauseMenu()
+    {
+        isOpen = !isOpen;
+        if (isOpen) EnablePauseMenu();
+        else DisablePauseMenu();
     }
     private void EnablePauseMenu()
     {
         pauseCG.alpha = 1;
+        pauseCG.interactable = true;
+        pauseCG.blocksRaycasts = true;
         Time.timeScale = 0;
+        if (inMainMenu) return;
         Cursor.visible = true;
     }
     private void DisablePauseMenu()
     {
-        Cursor.visible = false;
         pauseCG.alpha = 0;
+        pauseCG.interactable = false;
+        pauseCG.blocksRaycasts = false;
         Time.timeScale = 1;
+        if (inMainMenu) return;
+        Cursor.visible = false;
     }
     public void HandleSFXVolChanged(float value)
     {

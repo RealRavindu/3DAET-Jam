@@ -1,10 +1,13 @@
 using System.Collections;
-using Unity.VisualScripting;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    public static Action onDisableMovement, onEnableMovement;
+    private bool canMove = true;
     [SerializeField] LayerMask LM_Walkable;
     [SerializeField] ArmPivot armPivot;
     [SerializeField] float groundCollisionCheckDist;
@@ -60,8 +63,19 @@ public class PlayerController : MonoBehaviour
         //mouseMoveAction = InputSystem.actions.FindAction("MouseMove");
         m_Rigidbody.gravityScale = DEFAULT_GRAV;
         transform.position = Settings.checkpointPos;
+
         audioSource = GetComponent<AudioSource>();
         StartCoroutine(playWalkingSoundsRoutine());
+    }
+    private void OnEnable()
+    {
+        onEnableMovement += HandleEnableMovement;
+        onDisableMovement += HandleDisableMovement;
+    }
+    private void OnDisable()
+    {
+        onEnableMovement -= HandleEnableMovement;
+        onDisableMovement -= HandleDisableMovement;
     }
 
     void ChangeState(PLAYER_STATE newState)
@@ -83,6 +97,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (!canMove) return;
         if (!CheckForGround())
         {
             Debug.Log("No ground underneath");
@@ -173,5 +188,13 @@ public class PlayerController : MonoBehaviour
 
             yield return new WaitForSeconds(timeBetweenStepSounds);
         }
+    }
+    private void HandleDisableMovement()
+    {
+        canMove = false;
+    }
+    private void HandleEnableMovement()
+    {
+        canMove = true;
     }
 }
