@@ -76,6 +76,7 @@ public class RollyPolly : MonoBehaviour
         }
         sr.sprite = spritesList[0];
         StopCoroutine(spinningCR);
+        transform.localScale = new Vector3(1, 1, 1);
     }
     private IEnumerator spinningRoutine()
     {
