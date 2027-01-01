@@ -16,7 +16,7 @@ public class CreditsManager : MonoBehaviour
     [SerializeField] CanvasGroup rav, lake, mark, tina, escToBack, curtains;
     [SerializeField] AudioClip ravSound, lakeSound, markSound, tinaSound;
     [SerializeField] Transform scrollTransform;
-    [SerializeField] Vector3 scrollEndPos;
+    [SerializeField] Transform scrollEndWaypoint;
     private bool allowSkip = false;
     private void Start()
     {
@@ -64,7 +64,7 @@ public class CreditsManager : MonoBehaviour
         while(timePassed < 92)
         {
             timePassed += Time.deltaTime;
-            scrollTransform.position = Vector3.Lerp(startPos, startPos + Vector3.up*scrollEndPos.y, timePassed/92);
+            scrollTransform.position = Vector3.Lerp(startPos, scrollEndWaypoint.position, timePassed/92);
             yield return null;
         }
         SceneManager.LoadScene("MainMenuScene");

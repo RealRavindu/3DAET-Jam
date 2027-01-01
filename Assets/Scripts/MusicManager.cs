@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class MusicManager : MonoBehaviour
 {
-    [SerializeField] AudioClip Music;
     private AudioSource audioSource;
     public static MusicManager Instance;
     private void Awake()

@@ -14,7 +14,7 @@ TagManager:
   - Stick
   - Terrain
   - Player
-  - 
+  - Foreground
   - 
   - 
   - 
@@ -38,8 +38,17 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 774537923
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: New Layer 1
+    uniqueID: 2596035449
+    locked: 0
+  - name: Foreground
+    uniqueID: 2337209571
     locked: 0
   m_RenderingLayers:
   - Default

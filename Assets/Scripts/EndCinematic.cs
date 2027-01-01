@@ -6,9 +6,8 @@ public class EndCinematic : MonoBehaviour
 {
     [SerializeField] Transform rollypolly;
     PlayerController player;
-    [SerializeField] GameObject presetPlayerprefab;
     [SerializeField] float moveSpeed;
-    [SerializeField] AudioSource music;
+    [SerializeField] AudioSource music, levelAmbience;
 
     [SerializeField] CanvasGroup curtains;
     Coroutine endCR;
@@ -29,7 +28,6 @@ public class EndCinematic : MonoBehaviour
     }
     private IEnumerator EndRoutine()
     {
-        player.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
         Debug.Log("calling End routine");
         Transform playerTransform = player.transform;
         float time = 0;
@@ -38,6 +36,7 @@ public class EndCinematic : MonoBehaviour
             time += Time.deltaTime;
             yield return null;
         }
+        player.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
         time = 0;
         rollypolly.localScale = new Vector3(-1, 1, 1);
         bool curtainsClosing = false;
@@ -72,7 +71,7 @@ public class EndCinematic : MonoBehaviour
         {
             timepassing += Time.deltaTime;
             curtains.alpha = timepassing / 3;
-            music.volume = Mathf.Lerp(Settings.MUSIC_VOLUME, 0, timepassing/3);
+            music.volume = levelAmbience.volume = Mathf.Lerp(Settings.MUSIC_VOLUME, 0, timepassing/3);
             yield return null;
         }
         curtains.alpha = 1;

@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     private bool canMove = true;
     [SerializeField] LayerMask LM_Walkable;
     [SerializeField] ArmPivot armPivot;
+    [SerializeField] Transform stickTransform, stickRestWP, stickMoveWP;
     [SerializeField] float groundCollisionCheckDist;
     InputAction moveAction;
     InputAction jumpAction;
@@ -97,6 +98,15 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (!canMove) return;
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            ExtendStick();
+        }
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            RetractStick();
+        }
         if (!CheckForGround())
         {
             Debug.Log("No ground underneath");
@@ -191,9 +201,20 @@ public class PlayerController : MonoBehaviour
     private void HandleDisableMovement()
     {
         canMove = false;
+        RetractStick();
     }
     private void HandleEnableMovement()
     {
         canMove = true;
+    }
+    private void ExtendStick()
+    {
+        stickTransform.rotation = stickMoveWP.rotation;
+        stickTransform.position = stickMoveWP.position;
+    }
+    private void RetractStick()
+    {
+        stickTransform.rotation = stickRestWP.rotation;
+        stickTransform.position = stickRestWP.position;
     }
 }

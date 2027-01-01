@@ -53,6 +53,7 @@ public class IntroCinematic : MonoBehaviour
     public void HandleMoveCamBackToPlayer()
     {
         StartCoroutine(moveCamToPlayerPosition());
+        TutorialManager.Instance.ShowWASDTut();
     }
     private IEnumerator moveCamToPlayerPosition()
     {
@@ -66,5 +67,6 @@ public class IntroCinematic : MonoBehaviour
             camTransform.position = Vector3.Lerp(startPos, camPlayerPos.position, timePassed);
             yield return null;
         }
+
     }
 }

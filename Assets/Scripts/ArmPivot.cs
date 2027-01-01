@@ -6,6 +6,11 @@ public class ArmPivot : MonoBehaviour
     [SerializeField] Vector3 offset;
     [SerializeField] Transform playerTransform;
     public bool isFlipped, canMove;
+    private Quaternion originalRot;
+    private void Start()
+    {
+        originalRot = transform.rotation;
+    }
     private void OnEnable()
     {
         PlayerController.onEnableMovement += HandleEnableMovement;
@@ -18,7 +23,11 @@ public class ArmPivot : MonoBehaviour
     }
     private void Update()
     {
-        if (!canMove) return;
+        if (!canMove)
+        {
+            transform.rotation = originalRot;
+            return;
+        }
         Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
         Plane plane = new Plane(Vector3.forward, playerTransform.position);
 
